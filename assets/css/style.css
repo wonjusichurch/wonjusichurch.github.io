@@ -1314,7 +1314,8 @@ button { font-family: inherit; }
   font-weight: 700;
   letter-spacing: .08em;
 }
-.bulletin-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.bulletin-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.bulletin-actions .bulletin-main-btn { padding: 17px 36px; font-size: 1.1rem; border-radius: 12px; }
 
 @media (max-width: 640px) {
   .bulletin-card { padding: 40px 22px 36px; border-radius: 20px; }
