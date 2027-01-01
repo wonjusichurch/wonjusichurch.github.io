@@ -69,33 +69,51 @@
     });
   }
 
-  /* ---------- 현재 섹션 표시 ---------- */
+  /* ---------- 현재 섹션 표시 (상단 메뉴 + 하단 네비게이션) ---------- */
   var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
-  var sectionIds = ['about', 'worship', 'nextgen', 'training', 'sermons', 'bulletin', 'location'];
+  var bottomNav = document.getElementById('bottomNav');
+  var bottomLinks = bottomNav ? Array.prototype.slice.call(bottomNav.querySelectorAll('a[href^="#"]')) : [];
+  var sectionIds = ['home', 'about', 'worship', 'nextgen', 'training', 'sermons', 'bulletin', 'location'];
+  var bottomIds = ['home', 'about', 'worship', 'nextgen', 'bulletin'];
   var sections = sectionIds
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   var lastActive = null;
+  var lastBottomActive = null;
 
-  function updateActive() {
-    if (!sections.length || !navLinks.length) return;
-    var probe = (header ? header.offsetHeight : 0) + window.innerHeight * 0.3;
-    var current = null;
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top <= probe) current = sections[i].id;
-    }
-    var doc = document.documentElement;
-    if (window.innerHeight + (window.pageYOffset || 0) >= doc.scrollHeight - 4) {
-      current = sections[sections.length - 1].id;
-    }
-    if (current === lastActive) return;
-    lastActive = current;
-    navLinks.forEach(function (a) {
+  function markLinks(links, current) {
+    links.forEach(function (a) {
       var on = a.getAttribute('href') === '#' + current;
       a.classList.toggle('is-active', on);
       if (on) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+  }
+
+  function updateActive() {
+    if (!sections.length) return;
+    var probe = (header ? header.offsetHeight : 0) + window.innerHeight * 0.3;
+    var current = null;
+    var bottomCurrent = null;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= probe) {
+        current = sections[i].id;
+        if (bottomIds.indexOf(current) !== -1) bottomCurrent = current;
+      }
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + (window.pageYOffset || 0) >= doc.scrollHeight - 4) {
+      current = sections[sections.length - 1].id;
+    }
+    if (current !== lastActive && navLinks.length) {
+      lastActive = current;
+      markLinks(navLinks, current);
+    }
+    if (!bottomCurrent) bottomCurrent = 'home';
+    if (bottomCurrent !== lastBottomActive && bottomLinks.length) {
+      lastBottomActive = bottomCurrent;
+      markLinks(bottomLinks, bottomCurrent);
+    }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });

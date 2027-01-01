@@ -35,6 +35,7 @@ html {
 body {
   margin: 0;
   padding-top: var(--header-h);
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
   background: var(--ivory);
   color: var(--ink);
   font-family: var(--sans);
@@ -1494,7 +1495,7 @@ button { font-family: inherit; }
 .to-top {
   position: fixed;
   right: 22px;
-  bottom: 22px;
+  bottom: calc(80px + env(safe-area-inset-bottom));
   z-index: 90;
   display: flex;
   align-items: center;
@@ -1515,6 +1516,77 @@ button { font-family: inherit; }
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
 .to-top:hover { background: var(--gold); }
 .to-top svg { width: 20px; height: 20px; }
+
+/* ---------- 하단 네비게이션 (우피 스타일) ---------- */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, .96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(28, 53, 83, .08);
+  box-shadow: 0 -10px 28px -20px rgba(28, 53, 83, .38);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav-list {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.bottom-nav-list li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.bottom-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 64px;
+  padding: 6px 4px 5px;
+  color: #4B5563;
+  text-decoration: none;
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: color .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.bottom-nav-link svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex: none;
+}
+.bottom-nav-link:hover { color: #53A1C9; }
+.bottom-nav-link.is-active { color: #53A1C9; font-weight: 600; }
+.bottom-nav-link:focus-visible { outline-offset: -3px; border-radius: 10px; }
+
+@media (min-width: 1024px) {
+  .bottom-nav-list { max-width: 760px; }
+  .bottom-nav-link { height: 62px; font-size: .8125rem; gap: 4px; }
+  .bottom-nav-link svg { width: 23px; height: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav-link { transition: none; }
+}
+
+@media print {
+  .bottom-nav { display: none; }
+  body { padding-bottom: 0; }
+}
 
 /* ---------- 모션 최소화 ---------- */
 @media (prefers-reduced-motion: reduce) {
